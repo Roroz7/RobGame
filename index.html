@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RobGame - by Robin Pit</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1>RobGame</h1>
+                    <span>by Robin Pit</span>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="#home" class="nav-link">Accueil</a>
+                    <a href="#games" class="nav-link">Jeux</a>
+                    <a href="#leaderboard" class="nav-link">Classement</a>
+                    <a href="#about" class="nav-link">À propos</a>
+                </div>
+                <div class="user-section">
+                    <div id="userLoggedOut" class="auth-buttons">
+                        <button class="btn-login" onclick="openAuthModal('login')">Connexion</button>
+                        <button class="btn-register" onclick="openAuthModal('register')">Inscription</button>
+                    </div>
+                    <div id="userLoggedIn" class="user-info" style="display: none;">
+                        <span class="username" id="currentUsername"></span>
+                        <div id="adminAccess" style="display: none;">
+                            <button class="btn-admin" onclick="openAdminPanel()">🔧 Admin</button>
+                        </div>
+                        <button class="btn-logout" onclick="logout()">Déconnexion</button>
+                    </div>
+                </div>
+                <div class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section Hero -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">RobGame</span>
+                    <span class="subtitle">by Robin Pit</span>
+                </h1>
+                <p class="hero-description">
+                    Découvrez une collection de mini-jeux addictifs, optimisés pour mobile et PC.
+                    Jouez, amusez-vous et défiez vos amis !
+                </p>
+                <a href="#games" class="cta-button">
+                    <i class="fas fa-play"></i>
+                    Commencer à jouer
+                </a>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-icons">
+                    <i class="fas fa-dice"></i>
+                    <i class="fas fa-puzzle-piece"></i>
+                    <i class="fas fa-rocket"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Jeux -->
+        <section id="games" class="games-section">
+            <div class="container">
+                <h2 class="section-title">Mini-Jeux Disponibles</h2>
+                <div class="games-grid">
+                    
+                    <!-- Snake Game -->
+                    <div class="game-card" data-game="snake">
+                        <div class="game-icon">
+                            <i class="fas fa-snake"></i>
+                        </div>
+                        <h3>Snake Classic</h3>
+                        <p>Le classique jeu du serpent revisité avec des graphismes modernes</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-mobile-alt"></i> Mobile</span>
+                            <span><i class="fas fa-desktop"></i> PC</span>
+                        </div>
+                        <button class="play-button" onclick="startGame('snake')">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+
+                    <!-- Tetris Game -->
+                    <div class="game-card" data-game="tetris">
+                        <div class="game-icon">
+                            <i class="fas fa-th-large"></i>
+                        </div>
+                        <h3>Tetris Pro</h3>
+                        <p>Empilez les blocs et créez des lignes complètes dans ce puzzle addictif</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-mobile-alt"></i> Mobile</span>
+                            <span><i class="fas fa-desktop"></i> PC</span>
+                        </div>
+                        <button class="play-button" onclick="startGame('tetris')">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+
+                    <!-- Flappy Bird Game -->
+                    <div class="game-card" data-game="flappy">
+                        <div class="game-icon">
+                            <i class="fas fa-dove"></i>
+                        </div>
+                        <h3>Flappy Bird</h3>
+                        <p>Guidez l'oiseau à travers les obstacles dans ce défi de précision</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-mobile-alt"></i> Mobile</span>
+                            <span><i class="fas fa-desktop"></i> PC</span>
+                        </div>
+                        <button class="play-button" onclick="startGame('flappy')">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+
+                    <!-- 2048 Game -->
+                    <div class="game-card" data-game="2048">
+                        <div class="game-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3>2048 Challenge</h3>
+                        <p>Combinez les nombres pour atteindre le mythique 2048</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-mobile-alt"></i> Mobile</span>
+                            <span><i class="fas fa-desktop"></i> PC</span>
+                        </div>
+                        <button class="play-button" onclick="startGame('2048')">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+
+                    <!-- Memory Game -->
+                    <div class="game-card" data-game="memory">
+                        <div class="game-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Memory Master</h3>
+                        <p>Testez votre mémoire en retrouvant les paires de cartes</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-mobile-alt"></i> Mobile</span>
+                            <span><i class="fas fa-desktop"></i> PC</span>
+                        </div>
+                        <button class="play-button" onclick="startGame('memory')">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+
+                    <!-- Pong Game -->
+                    <div class="game-card" data-game="pong">
+                        <div class="game-icon">
+                            <i class="fas fa-table-tennis"></i>
+                        </div>
+                        <h3>Pong Retro</h3>
+                        <p>Le légendaire jeu de ping-pong en version moderne</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-mobile-alt"></i> Mobile</span>
+                            <span><i class="fas fa-desktop"></i> PC</span>
+                        </div>
+                        <button class="play-button" onclick="startGame('pong')">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+
+                    <!-- Breakout Game -->
+                    <div class="game-card" data-game="breakout">
+                        <div class="game-icon">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                        <h3>Breakout Classic</h3>
+                        <p>Cassez tous les blocs avec votre balle et votre raquette</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-mobile-alt"></i> Mobile</span>
+                            <span><i class="fas fa-desktop"></i> PC</span>
+                        </div>
+                        <button class="play-button" onclick="startGame('breakout')">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+
+                    <!-- Space Invaders Game -->
+                    <div class="game-card" data-game="spaceinvaders">
+                        <div class="game-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>Space Invaders</h3>
+                        <p>Défendez la Terre contre l'invasion extraterrestre</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-mobile-alt"></i> Mobile</span>
+                            <span><i class="fas fa-desktop"></i> PC</span>
+                        </div>
+                        <button class="play-button" onclick="startGame('spaceinvaders')">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+
+                    <!-- Pac-Man Game -->
+                    <div class="game-card" data-game="pacman">
+                        <div class="game-icon">
+                            <i class="fas fa-ghost"></i>
+                        </div>
+                        <h3>Pac-Man Classic</h3>
+                        <p>Mangez tous les points tout en évitant les fantômes</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-mobile-alt"></i> Mobile</span>
+                            <span><i class="fas fa-desktop"></i> PC</span>
+                        </div>
+                        <button class="play-button" onclick="startGame('pacman')">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+
+                    <!-- Frogger Game -->
+                    <div class="game-card" data-game="frogger">
+                        <div class="game-icon">
+                            <i class="fas fa-frog"></i>
+                        </div>
+                        <h3>Frogger Adventure</h3>
+                        <p>Aidez la grenouille à traverser la route et la rivière</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-mobile-alt"></i> Mobile</span>
+                            <span><i class="fas fa-desktop"></i> PC</span>
+                        </div>
+                        <button class="play-button" onclick="startGame('frogger')">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+
+                    <!-- Asteroids Game -->
+                    <div class="game-card" data-game="asteroids">
+                        <div class="game-icon">
+                            <i class="fas fa-meteor"></i>
+                        </div>
+                        <h3>Asteroids</h3>
+                        <p>Pilotez votre vaisseau et détruisez les astéroïdes</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-mobile-alt"></i> Mobile</span>
+                            <span><i class="fas fa-desktop"></i> PC</span>
+                        </div>
+                        <button class="play-button" onclick="startGame('asteroids')">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+
+                    <!-- Centipede Game -->
+                    <div class="game-card" data-game="centipede">
+                        <div class="game-icon">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <h3>Centipede</h3>
+                        <p>Éliminez le mille-pattes et les champignons</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-mobile-alt"></i> Mobile</span>
+                            <span><i class="fas fa-desktop"></i> PC</span>
+                        </div>
+                        <button class="play-button" onclick="startGame('centipede')">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+
+                    <!-- Missile Command Game -->
+                    <div class="game-card" data-game="missilecommand">
+                        <div class="game-icon">
+                            <i class="fas fa-crosshairs"></i>
+                        </div>
+                        <h3>Missile Command</h3>
+                        <p>Défendez vos villes contre les missiles ennemis</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-mobile-alt"></i> Mobile</span>
+                            <span><i class="fas fa-desktop"></i> PC</span>
+                        </div>
+                        <button class="play-button" onclick="startGame('missilecommand')">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+
+                    <!-- Doodle Jump Game -->
+                    <div class="game-card" data-game="doodlejump">
+                        <div class="game-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <h3>Doodle Jump</h3>
+                        <p>Sautez de plateforme en plateforme vers les hauteurs</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-mobile-alt"></i> Mobile</span>
+                            <span><i class="fas fa-desktop"></i> PC</span>
+                        </div>
+                        <button class="play-button" onclick="startGame('doodlejump')">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+
+                    <!-- Arkanoid Game -->
+                    <div class="game-card" data-game="arkanoid">
+                        <div class="game-icon">
+                            <i class="fas fa-circle-notch"></i>
+                        </div>
+                        <h3>Arkanoid</h3>
+                        <p>Breakout amélioré avec power-ups et balles multiples</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-mobile-alt"></i> Mobile</span>
+                            <span><i class="fas fa-desktop"></i> PC</span>
+                        </div>
+                        <button class="play-button" onclick="startGame('arkanoid')">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Classement -->
+        <section id="leaderboard" class="leaderboard">
+            <div class="container">
+                <h2>🏆 Classement des Scores</h2>
+                <div class="leaderboard-tabs">
+                    <button class="tab-btn active" onclick="showLeaderboard('snake')">Snake</button>
+                    <button class="tab-btn" onclick="showLeaderboard('tetris')">Tetris</button>
+                    <button class="tab-btn" onclick="showLeaderboard('flappy')">Flappy Bird</button>
+                    <button class="tab-btn" onclick="showLeaderboard('2048')">2048</button>
+                    <button class="tab-btn" onclick="showLeaderboard('memory')">Memory</button>
+                    <button class="tab-btn" onclick="showLeaderboard('pong')">Pong</button>
+                    <button class="tab-btn" onclick="showLeaderboard('breakout')">Breakout</button>
+                    <button class="tab-btn" onclick="showLeaderboard('spaceinvaders')">Space Invaders</button>
+                    <button class="tab-btn" onclick="showLeaderboard('pacman')">Pac-Man</button>
+                    <button class="tab-btn" onclick="showLeaderboard('frogger')">Frogger</button>
+                    <button class="tab-btn" onclick="showLeaderboard('asteroids')">Asteroids</button>
+                    <button class="tab-btn" onclick="showLeaderboard('centipede')">Centipede</button>
+                    <button class="tab-btn" onclick="showLeaderboard('missilecommand')">Missile Command</button>
+                    <button class="tab-btn" onclick="showLeaderboard('doodlejump')">Doodle Jump</button>
+                    <button class="tab-btn" onclick="showLeaderboard('arkanoid')">Arkanoid</button>
+                </div>
+                <div class="leaderboard-content">
+                    <div id="leaderboard-snake" class="leaderboard-table active">
+                        <div class="no-scores">Aucun score enregistré pour ce jeu</div>
+                    </div>
+                    <div id="leaderboard-tetris" class="leaderboard-table">
+                        <div class="no-scores">Aucun score enregistré pour ce jeu</div>
+                    </div>
+                    <div id="leaderboard-flappy" class="leaderboard-table">
+                        <div class="no-scores">Aucun score enregistré pour ce jeu</div>
+                    </div>
+                    <div id="leaderboard-2048" class="leaderboard-table">
+                        <div class="no-scores">Aucun score enregistré pour ce jeu</div>
+                    </div>
+                    <div id="leaderboard-memory" class="leaderboard-table">
+                        <div class="no-scores">Aucun score enregistré pour ce jeu</div>
+                    </div>
+                    <div id="leaderboard-pong" class="leaderboard-table">
+                        <div class="no-scores">Aucun score enregistré pour ce jeu</div>
+                    </div>
+                    <div id="leaderboard-breakout" class="leaderboard-table">
+                        <div class="no-scores">Aucun score enregistré pour ce jeu</div>
+                    </div>
+                    <div id="leaderboard-spaceinvaders" class="leaderboard-table">
+                        <div class="no-scores">Aucun score enregistré pour ce jeu</div>
+                    </div>
+                    <div id="leaderboard-pacman" class="leaderboard-table">
+                        <div class="no-scores">Aucun score enregistré pour ce jeu</div>
+                    </div>
+                    <div id="leaderboard-frogger" class="leaderboard-table">
+                        <div class="no-scores">Aucun score enregistré pour ce jeu</div>
+                    </div>
+                    <div id="leaderboard-asteroids" class="leaderboard-table">
+                        <div class="no-scores">Aucun score enregistré pour ce jeu</div>
+                    </div>
+                    <div id="leaderboard-centipede" class="leaderboard-table">
+                        <div class="no-scores">Aucun score enregistré pour ce jeu</div>
+                    </div>
+                    <div id="leaderboard-missilecommand" class="leaderboard-table">
+                        <div class="no-scores">Aucun score enregistré pour ce jeu</div>
+                    </div>
+                    <div id="leaderboard-doodlejump" class="leaderboard-table">
+                        <div class="no-scores">Aucun score enregistré pour ce jeu</div>
+                    </div>
+                    <div id="leaderboard-arkanoid" class="leaderboard-table">
+                        <div class="no-scores">Aucun score enregistré pour ce jeu</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section À propos -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <h2 class="section-title">À Propos de RobGame</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Une Expérience de Jeu Unique</h3>
+                        <p>
+                            RobGame est une plateforme de mini-jeux développée avec passion par Robin Pit. 
+                            Notre objectif est de vous offrir des jeux classiques revisités avec une interface 
+                            moderne et une expérience utilisateur exceptionnelle.
+                        </p>
+                        <div class="features">
+                            <div class="feature">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>Optimisé Mobile</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-rocket"></i>
+                                <span>Performance Optimale</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-palette"></i>
+                                <span>Design Moderne</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-visual">
+                        <div class="stats-card">
+                            <div class="stat">
+                                <span class="stat-number">10</span>
+                                <span class="stat-label">Mini-Jeux</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">100%</span>
+                                <span class="stat-label">Gratuit</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">∞</span>
+                                <span class="stat-label">Plaisir</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de jeu -->
+    <div id="gameModal" class="game-modal">
+        <div class="game-modal-content">
+            <div class="game-modal-header">
+                <h3 id="gameTitle">Jeu</h3>
+                <button class="close-button" onclick="closeGame()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="game-container">
+                <canvas id="gameCanvas"></canvas>
+                <div id="gameUI" class="game-ui">
+                    <div class="score-display">
+                        Score: <span id="scoreValue">0</span>
+                    </div>
+                    <div class="game-controls">
+                        <button id="pauseButton" class="control-button">
+                            <i class="fas fa-pause"></i>
+                        </button>
+                        <button id="restartButton" class="control-button">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal d'authentification -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-content">
+            <h2 id="authTitle">Connexion</h2>
+            
+            <!-- Formulaire de connexion -->
+            <div id="loginForm" class="auth-form">
+                <input type="text" id="loginUsername" placeholder="Nom d'utilisateur" required>
+                <input type="password" id="loginPassword" placeholder="Mot de passe" required>
+                <button onclick="login()" class="auth-submit">Se connecter</button>
+                <p class="auth-switch">Pas de compte ? <a href="#" onclick="switchAuthMode('register')">S'inscrire</a></p>
+            </div>
+            
+            <!-- Formulaire d'inscription -->
+            <div id="registerForm" class="auth-form" style="display: none;">
+                <input type="text" id="registerUsername" placeholder="Nom d'utilisateur" required>
+                <input type="email" id="registerEmail" placeholder="Email" required>
+                <input type="password" id="registerPassword" placeholder="Mot de passe" required>
+                <input type="password" id="registerConfirmPassword" placeholder="Confirmer le mot de passe" required>
+                <button onclick="register()" class="auth-submit">S'inscrire</button>
+                <p class="auth-switch">Déjà un compte ? <a href="#" onclick="switchAuthMode('login')">Se connecter</a></p>
+            </div>
+            
+            <button class="close-auth" onclick="closeAuthModal()">&times;</button>
+        </div>
+    </div>
+
+    <!-- Panel Admin Avancé -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-content-advanced">
+            <div class="admin-header">
+                <h2>🔧 Panel Administrateur</h2>
+                <div class="admin-info">
+                    <span id="adminUserInfo"></span>
+                    <button class="close-admin" onclick="closeAdminPanel()">&times;</button>
+                </div>
+            </div>
+            
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchAdminTab('maintenance')">Maintenance</button>
+                <button class="admin-tab" onclick="switchAdminTab('users')">Utilisateurs</button>
+                <button class="admin-tab" onclick="switchAdminTab('stats')">Statistiques</button>
+                <button class="admin-tab" onclick="switchAdminTab('settings')">Paramètres</button>
+            </div>
+            
+            <!-- Onglet Maintenance -->
+            <div id="admin-maintenance" class="admin-tab-content active">
+                <div class="maintenance-section">
+                    <h3>🚨 Maintenance Globale</h3>
+                    <div class="global-maintenance">
+                        <div class="maintenance-control">
+                            <span>Site Web Complet</span>
+                            <button id="site-toggle" class="status-btn active" onclick="toggleSiteMaintenance()">Actif</button>
+                        </div>
+                        <p class="maintenance-warning">⚠️ Activer la maintenance globale rendra le site inaccessible pour tous les utilisateurs</p>
+                    </div>
+                </div>
+                
+                <div class="maintenance-section">
+                    <h3>🎮 Maintenance par Jeu</h3>
+                    <div class="games-status">
+                        <div class="game-control">
+                            <span>Snake Classic</span>
+                            <button id="snake-toggle" class="status-btn active" onclick="toggleGameMaintenance('snake')">Actif</button>
+                        </div>
+                        <div class="game-control">
+                            <span>Tetris Pro</span>
+                            <button id="tetris-toggle" class="status-btn active" onclick="toggleGameMaintenance('tetris')">Actif</button>
+                        </div>
+                        <div class="game-control">
+                            <span>Flappy Bird</span>
+                            <button id="flappy-toggle" class="status-btn active" onclick="toggleGameMaintenance('flappy')">Actif</button>
+                        </div>
+                        <div class="game-control">
+                            <span>2048 Challenge</span>
+                            <button id="2048-toggle" class="status-btn maintenance" onclick="toggleGameMaintenance('2048')">Maintenance</button>
+                        </div>
+                        <div class="game-control">
+                            <span>Memory Master</span>
+                            <button id="memory-toggle" class="status-btn active" onclick="toggleGameMaintenance('memory')">Actif</button>
+                        </div>
+                        <div class="game-control">
+                            <span>Pong Retro</span>
+                            <button id="pong-toggle" class="status-btn active" onclick="toggleGameMaintenance('pong')">Actif</button>
+                        </div>
+                        <div class="game-control">
+                            <span>Breakout Classic</span>
+                            <button id="breakout-toggle" class="status-btn active" onclick="toggleGameMaintenance('breakout')">Actif</button>
+                        </div>
+                        <div class="game-control">
+                            <span>Space Invaders</span>
+                            <button id="spaceinvaders-toggle" class="status-btn active" onclick="toggleGameMaintenance('spaceinvaders')">Actif</button>
+                        </div>
+                        <div class="game-control">
+                            <span>Pac-Man Classic</span>
+                            <button id="pacman-toggle" class="status-btn active" onclick="toggleGameMaintenance('pacman')">Actif</button>
+                        </div>
+                        <div class="game-control">
+                            <span>Frogger Adventure</span>
+                            <button id="frogger-toggle" class="status-btn active" onclick="toggleGameMaintenance('frogger')">Actif</button>
+                        </div>
+                        <div class="game-control">
+                            <span>Asteroids</span>
+                            <button id="asteroids-toggle" class="status-btn active" onclick="toggleGameMaintenance('asteroids')">Actif</button>
+                        </div>
+                        <div class="game-control">
+                            <span>Centipede</span>
+                            <button id="centipede-toggle" class="status-btn active" onclick="toggleGameMaintenance('centipede')">Actif</button>
+                        </div>
+                        <div class="game-control">
+                            <span>Missile Command</span>
+                            <button id="missilecommand-toggle" class="status-btn active" onclick="toggleGameMaintenance('missilecommand')">Actif</button>
+                        </div>
+                        <div class="game-control">
+                            <span>Doodle Jump</span>
+                            <button id="doodlejump-toggle" class="status-btn active" onclick="toggleGameMaintenance('doodlejump')">Actif</button>
+                        </div>
+                        <div class="game-control">
+                            <span>Arkanoid</span>
+                            <button id="arkanoid-toggle" class="status-btn active" onclick="toggleGameMaintenance('arkanoid')">Actif</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Onglet Utilisateurs -->
+            <div id="admin-users" class="admin-tab-content">
+                <h3>👥 Gestion des Utilisateurs</h3>
+                <div class="users-stats">
+                    <div class="stat-card">
+                        <h4>Utilisateurs Inscrits</h4>
+                        <span id="totalUsers">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Utilisateurs Actifs</h4>
+                        <span id="activeUsers">0</span>
+                    </div>
+                </div>
+                <div class="users-list" id="usersList">
+                    <!-- Liste des utilisateurs générée dynamiquement -->
+                </div>
+                <div class="users-actions">
+                    <button onclick="exportUsersData()" class="export-btn">📥 Exporter les données</button>
+                    <button onclick="showUserDetails()" class="details-btn">👁️ Voir détails complets</button>
+                    <button onclick="loadUsersList()" class="refresh-btn">🔄 Actualiser</button>
+                </div>
+            </div>
+            
+            <!-- Onglet Statistiques -->
+            <div id="admin-stats" class="admin-tab-content">
+                <h3>📊 Statistiques du Site</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>Parties Jouées</h4>
+                        <span id="totalGames">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Score Moyen</h4>
+                        <span id="avgScore">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Jeu le Plus Populaire</h4>
+                        <span id="popularGame">-</span>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Temps de Jeu Total</h4>
+                        <span id="totalTime">0h</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Onglet Paramètres -->
+            <div id="admin-settings" class="admin-tab-content">
+                <h3>⚙️ Paramètres Système</h3>
+                <div class="settings-section">
+                    <div class="setting-item">
+                        <label>Message de Maintenance Personnalisé</label>
+                        <textarea id="maintenanceMessage" placeholder="Message affiché pendant la maintenance..."></textarea>
+                        <button onclick="updateMaintenanceMessage()">Mettre à jour</button>
+                    </div>
+                    <div class="setting-item">
+                        <label>Réinitialiser toutes les données</label>
+                        <button class="danger-btn" onclick="resetAllData()">⚠️ Réinitialiser</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="admin-footer">
+                <button class="logout-btn" onclick="adminLogout()">Déconnexion Admin</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de Maintenance Globale -->
+    <div id="maintenanceModal" class="maintenance-modal" style="display: none;">
+        <div class="maintenance-content">
+            <h2>🚧 Site en Maintenance</h2>
+            <p id="maintenanceText">Le site est actuellement en maintenance. Veuillez revenir plus tard.</p>
+            <div class="maintenance-animation">
+                <div class="spinner"></div>
+            </div>
+            <div class="admin-maintenance-access">
+                <button onclick="showAdminLogin()" class="admin-access-btn">Accès Administrateur</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de connexion admin pendant maintenance -->
+    <div id="adminMaintenanceModal" class="auth-modal" style="display: none;">
+        <div class="auth-content">
+            <h2>🔐 Accès Administrateur</h2>
+            <div class="auth-form">
+                <input type="text" id="adminMaintenanceUsername" placeholder="Nom d'utilisateur" required>
+                <input type="password" id="adminMaintenancePassword" placeholder="Mot de passe" required>
+                <button onclick="adminMaintenanceLogin()" class="auth-submit">Se connecter</button>
+                <button onclick="closeAdminMaintenanceModal()" class="auth-cancel">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 RobGame - by Robin Pit. Tous droits réservés.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/games/snake.js"></script>
+    <script src="js/games/tetris.js"></script>
+    <script src="js/games/flappy.js"></script>
+    <script src="js/games/2048.js"></script>
+    <script src="js/games/memory.js"></script>
+    <script src="js/games/pong.js"></script>
+    <script src="js/games/breakout.js"></script>
+    <script src="js/games/spaceinvaders.js"></script>
+    <script src="js/games/pacman.js"></script>
+    <script src="js/games/frogger.js"></script>
+    <script src="js/games/asteroids.js"></script>
+    <script src="js/games/centipede.js"></script>
+    <script src="js/games/missilecommand.js"></script>
+    <script src="js/games/doodlejump.js"></script>
+    <script src="js/games/arkanoid.js"></script>
+</body>
+</html>
